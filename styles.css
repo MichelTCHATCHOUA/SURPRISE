@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffeef2 0%, #ffe0e9 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    position: relative; /* retiré fixed pour meilleure accessibilité */
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+    position: relative;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-in forwards;
+    -webkit-overflow-scrolling: touch;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+h1 {
+    color: #d63384;
+    font-size: clamp(20px, 3.6vw, 28px);
+    margin-bottom: 16px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+p {
+    color: #6c757d;
+    font-size: clamp(14px, 2.8vw, 16px);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    word-wrap: break-word;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: clamp(14px, 3vw, 18px);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(214,51,132,0.25);
+    outline-offset: 3px;
+}
+
+#yesBtn1, #yesBtn2, #yesBtn3, #yesBtn4, #yesBtn5, #yesBtn6, #yesBtn7, #yesBtn8, #yesFinalBtn {
+    background: linear-gradient(135deg, #ff4d6d 0%, #ff1744 100%);
+    color: white;
+    position: relative;
+    overflow: visible;
+    width: 100%;
+}
+
+#yesBtn1::before, #yesBtn2::before, #yesBtn3::before, #yesBtn4::before, #yesBtn5::before, #yesBtn6::before, #yesBtn7::before, #yesBtn8::before, #yesFinalBtn::before {
+    content: '💖';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 24px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+#yesBtn1:hover::before, #yesBtn2:hover::before, #yesBtn3:hover::before, #yesBtn4:hover::before, #yesBtn5:hover::before, #yesBtn6:hover::before, #yesBtn7:hover::before, #yesBtn8:hover::before, #yesFinalBtn:hover::before,
+#yesBtn1:active::before, #yesBtn2:active::before, #yesBtn3:active::before, #yesBtn4:active::before, #yesBtn5:active::before, #yesBtn6:active::before, #yesBtn7:active::before, #yesBtn8:active::before, #yesFinalBtn:active::before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+#yesBtn1:hover, #yesBtn2:hover, #yesBtn3:hover, #yesBtn4:hover, #yesBtn5:hover, #yesBtn6:hover, #yesBtn7:hover, #yesBtn8:hover, #yesFinalBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.35);
+}
+
+#noBtn1, #noBtn2, #noBtn3, #noBtn4, #noBtn5, #noBtn6, #noBtn7, #noBtn8, #noFinalBtn {
+    background: linear-gradient(135deg, #adb5bd 0%, #868e96 100%);
+    color: white;
+    position: absolute; /* will be positioned dynamically */
+    z-index: 1000;
+    min-width: 100px;
+    width: auto;
+    padding: 12px 24px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    animation: fadeOut 0.45s ease-out forwards;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeOut {
+    to { 
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+.declaration {
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+    padding: 22px;
+    border-radius: 15px;
+    margin: 18px 0;
+    border-left: 4px solid #ff4d6d;
+    text-align: left;
+}
+
+.declaration p {
+    color: #495057;
+    font-size: clamp(14px, 3vw, 16px);
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #d63384;
+    font-size: clamp(16px, 3vw, 18px);
+    margin-top: 12px;
+}
+
+img {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.heart-container {
+    font-size: clamp(32px, 8vw, 48px);
+    margin: 16px 0;
+    animation: heartbeat 1.5s infinite;
+    line-height: 1;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.08); }
+    50% { transform: scale(1); }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.dot.active {
+    background: #ff4d6d;
+    transform: scale(1.3);
+}
+
+/* Mobile optimizations */
+@media (max-width: 600px) {
+    .container { padding: 22px; }
+    h1 { font-size: 20px; margin-bottom: 12px; }
+    p { font-size: 14px; }
+    button { padding: 12px 20px; font-size: 15px; min-width: 150px; }
+    .heart-container { font-size: 36px; }
+}
+
+@media (max-width: 400px) {
+    .container { padding: 16px; }
+    h1 { font-size: 18px; }
+    button { padding: 10px 14px; font-size: 14px; min-width: 130px; }
+    .heart-container { font-size: 32px; }
+}
+
+/* Réduire animations si l'utilisateur préfère */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

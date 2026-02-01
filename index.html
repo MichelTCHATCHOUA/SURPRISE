@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pour toi, mon amour...</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+    
+    <div class="container" id="mainContainer">
+        <!-- Questions 1 à 8 -->
+        <!-- Chaque question a deux boutons : yesBtnN et noBtnN (no bouge au survol/touch) -->
+        <div id="question1" class="question-area">
+            <div class="progress-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <h1>Te souviens-tu de notre première rencontre ?</h1>
+            <p>Ce moment où nos regards se sont croisés...</p>
+            <div class="buttons">
+                <button id="yesBtn1">Oui, comme si c'était hier</button>
+                <button id="noBtn1" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question2" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Sens-tu battre mon cœur quand tu es près de moi ?</h1>
+            <p>Chaque instant à tes côtés est un trésor...</p>
+            <div class="buttons">
+                <button id="yesBtn2">Oui, je le sens</button>
+                <button id="noBtn2" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question3" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Crois-tu que deux âmes puissent être destinées l'une à l'autre ?</h1>
+            <p>Parce que je crois que nous le sommes...</p>
+            <div class="buttons">
+                <button id="yesBtn3">Oui, j'y crois</button>
+                <button id="noBtn3" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question4" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Te rappelles-tu de notre premier voyage ensemble ?</h1>
+            <p>Les petites aventures qui nous ont rapprochés...</p>
+            <div class="buttons">
+                <button id="yesBtn4">Oui, ces souvenirs sont gravés</button>
+                <button id="noBtn4" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question5" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Ton sourire me donne-t-il la force de continuer ?</h1>
+            <p>Ton bonheur est ma plus belle récompense...</p>
+            <div class="buttons">
+                <button id="yesBtn5">Oui, profondément</button>
+                <button id="noBtn5" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question6" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Penses-tu qu'on puisse traverser toutes les épreuves ensemble ?</h1>
+            <p>Comme un duo que rien ne sépare...</p>
+            <div class="buttons">
+                <button id="yesBtn6">Oui, main dans la main</button>
+                <button id="noBtn6" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question7" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Souhaites-tu que je prenne soin de toi tous les jours ?</h1>
+            <p>Promesse d'attention, de rires et de chaleur...</p>
+            <div class="buttons">
+                <button id="yesBtn7">Oui, pour toujours</button>
+                <button id="noBtn7" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <div id="question8" class="question-area hidden">
+            <div class="progress-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            <h1>Veux-tu continuer cette histoire à mes côtés ?</h1>
+            <p>Parce que moi, je n'imagine que toi à mes côtés...</p>
+            <div class="buttons">
+                <button id="yesBtn8">Oui, sans hésiter</button>
+                <button id="noBtn8" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <!-- Déclaration -->
+        <div id="declaration" class="hidden" tabindex="-1" aria-live="polite" aria-atomic="true">
+            <div class="heart-container">❤️</div>
+            <h1>Mon Ange Priscille...</h1>
+            <div class="declaration">
+                <p>Tu es la lumière qui éclaire mes journées, le sourire qui réchauffe mon cœur.</p>
+                <p>Chaque battement de mon cœur murmure ton prénom. Tu es ma raison d'être, mon havre de paix, mon éternité.</p>
+                <p>Avec toi, j'ai découvert ce que signifie vraiment aimer. Tu as transformé ma vie en un jardin où fleurissent la joie et la tendresse.</p>
+                <p>Merci d'exister, merci d'être toi. Mon amour pour toi est profond, sincère et infini. Je veux construire une vie à deux, t'offrir mon temps, mon attention et mon cœur.</p>
+                <div class="signature">Ton amour, pour toujours</div>
+            </div>
+            <div class="buttons" style="margin-top:18px;">
+                <button id="proceedToFinal">Et toi ?</button>
+            </div>
+        </div>
+
+        <!-- Question finale -->
+        <div id="finalQuestion" class="hidden">
+            <div class="heart-container">💕</div>
+            <h1>Ange Priscille, veux-tu être ma Valentine ?</h1>
+            <p>Et illuminer chaque jour de ma vie de ta présence...</p>
+            <div class="buttons">
+                <button id="yesFinalBtn">Oui, de tout mon cœur</button>
+                <button id="noFinalBtn" aria-label="Non">Non</button>
+            </div>
+        </div>
+
+        <!-- Célébration finale -->
+        <div id="celebrationArea" class="hidden">
+            <div class="heart-container">💞</div>
+            <h1>Oui ! 💕</h1>
+            <div class="declaration">
+                <p>Merci d'avoir dit oui. À nous les aventures, les fous rires et les câlins infinis.</p>
+                <p>Je t'aime, aujourd'hui et pour toujours.</p>
+                <div class="signature">Ton amour, pour l'éternité</div>
+            </div>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXpxbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Célébration">
+        </div>
+    </div> 
+
+    <!-- Audio (caché) -->
+    <audio id="loveMusic" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_2c87ba31f8.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
